@@ -13,10 +13,10 @@ const Landing = () => {
       <section className="container mx-auto px-4 py-20">
         <div className="text-center max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-            Connect with Expert Legal Professionals
+            Connect with Nigeria's Top Legal Professionals
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Get matched with qualified lawyers, submit your case, and manage your legal matters all in one place.
+            Find verified lawyers across Nigeria, submit your case with secure upfront payment (₦15,000-₦20,000), and resolve legal matters efficiently.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>
@@ -33,10 +33,10 @@ const Landing = () => {
       <section className="container mx-auto px-4 py-20 bg-muted/50">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-foreground mb-4">
-            Why Choose LexConnect?
+            Why Choose LexConnect Nigeria?
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Our platform streamlines the legal process, making it easier for clients to find representation and for lawyers to manage their practice.
+            Connecting clients with verified lawyers across Lagos, Abuja, Port Harcourt and beyond. AI-powered matching with secure payments to prevent fraud.
           </p>
         </div>
 
@@ -44,9 +44,9 @@ const Landing = () => {
           <Card>
             <CardHeader>
               <Users className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>Expert Network</CardTitle>
+              <CardTitle>Verified Network</CardTitle>
               <CardDescription>
-                Connect with verified lawyers across all practice areas
+                Background-checked lawyers across Nigeria with specialized expertise
               </CardDescription>
             </CardHeader>
           </Card>
@@ -54,9 +54,9 @@ const Landing = () => {
           <Card>
             <CardHeader>
               <FileText className="h-12 w-12 text-primary mb-4" />
-              <CardTitle>Easy Case Submission</CardTitle>
+              <CardTitle>Secure Case Submission</CardTitle>
               <CardDescription>
-                Submit your case details and documents with our simple form
+                ₦15,000-₦20,000 upfront payment ensures genuine cases and serious legal matters
               </CardDescription>
             </CardHeader>
           </Card>

@@ -18,30 +18,29 @@ const Payment = () => {
     number: "INV-2024-001",
     date: "December 10, 2024",
     dueDate: "December 25, 2024",
-    lawyer: "Sarah Johnson",
-    firm: "Johnson & Associates",
-    case: "Contract Dispute - ABC Corp",
+    lawyer: "Adebayo Okafor",
+    firm: "Okafor & Associates",
+    case: "Property Dispute - Lagos State",
     services: [
-      { description: "Legal consultation (2 hours)", hours: 2, rate: 450, amount: 900 },
-      { description: "Document review", hours: 3, rate: 450, amount: 1350 },
-      { description: "Contract drafting", hours: 4, rate: 450, amount: 1800 },
+      { description: "Case submission fee", amount: 18000 },
+      { description: "Platform processing", amount: 2000 },
     ],
-    subtotal: 4050,
-    tax: 324, // 8% tax
-    total: 4374
+    subtotal: 20000,
+    tax: 0, // No tax for initial submission
+    total: 20000
   };
 
   const paymentHistory = [
-    { date: "Nov 15, 2024", amount: 2250, description: "Initial consultation and research", status: "paid" },
-    { date: "Oct 22, 2024", amount: 1500, description: "Document preparation", status: "paid" },
-    { date: "Sep 30, 2024", amount: 900, description: "Case assessment", status: "paid" },
+    { date: "Nov 15, 2024", amount: 15000, description: "Previous case submission", status: "paid" },
+    { date: "Oct 22, 2024", amount: 18000, description: "Family law case", status: "paid" },
+    { date: "Sep 30, 2024", amount: 20000, description: "Contract dispute case", status: "paid" },
   ];
 
   const handlePayment = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
       title: "Payment Successful!",
-      description: `Payment of $${invoice.total.toLocaleString()} has been processed successfully.`,
+      description: `Payment of ₦${invoice.total.toLocaleString()} has been processed successfully.`,
     });
   };
 
@@ -91,16 +90,13 @@ const Payment = () => {
                   <Separator />
 
                   <div className="space-y-3">
-                    <h4 className="font-medium">Services</h4>
+                    <h4 className="font-medium">Fees</h4>
                     {invoice.services.map((service, index) => (
                       <div key={index} className="flex justify-between items-start">
                         <div className="flex-1">
                           <p className="font-medium text-sm">{service.description}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {service.hours} hours × ${service.rate}/hour
-                          </p>
                         </div>
-                        <p className="font-medium">${service.amount.toLocaleString()}</p>
+                        <p className="font-medium">₦{service.amount.toLocaleString()}</p>
                       </div>
                     ))}
                   </div>
@@ -110,16 +106,12 @@ const Payment = () => {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span>Subtotal</span>
-                      <span>${invoice.subtotal.toLocaleString()}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Tax (8%)</span>
-                      <span>${invoice.tax.toLocaleString()}</span>
+                      <span>₦{invoice.subtotal.toLocaleString()}</span>
                     </div>
                     <Separator />
                     <div className="flex justify-between text-lg font-bold">
-                      <span>Total</span>
-                      <span>${invoice.total.toLocaleString()}</span>
+                      <span>Total (NGN)</span>
+                      <span>₦{invoice.total.toLocaleString()}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -136,7 +128,7 @@ const Payment = () => {
                     {paymentHistory.map((payment, index) => (
                       <div key={index} className="flex justify-between items-center">
                         <div>
-                          <p className="font-medium">${payment.amount.toLocaleString()}</p>
+                          <p className="font-medium">₦{payment.amount.toLocaleString()}</p>
                           <p className="text-sm text-muted-foreground">{payment.description}</p>
                         </div>
                         <div className="text-right">
@@ -169,7 +161,7 @@ const Payment = () => {
                       <div className="flex items-center justify-between">
                         <span className="text-lg font-medium">Amount Due</span>
                         <span className="text-2xl font-bold text-primary">
-                          ${invoice.total.toLocaleString()}
+                          ₦{invoice.total.toLocaleString()}
                         </span>
                       </div>
                     </div>
@@ -184,7 +176,7 @@ const Payment = () => {
                         <SelectContent>
                           <SelectItem value="card">Credit/Debit Card</SelectItem>
                           <SelectItem value="bank">Bank Transfer</SelectItem>
-                          <SelectItem value="check">Check</SelectItem>
+                          <SelectItem value="mobile">Mobile Money (MTN, Airtel, Glo)</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -236,28 +228,25 @@ const Payment = () => {
                       <div className="p-4 bg-muted/50 rounded-lg">
                         <h4 className="font-medium mb-2">Bank Transfer Details</h4>
                         <div className="space-y-1 text-sm">
-                          <p><strong>Bank:</strong> First National Bank</p>
-                          <p><strong>Account Name:</strong> Johnson & Associates</p>
-                          <p><strong>Account Number:</strong> 123-456-7890</p>
-                          <p><strong>Routing Number:</strong> 021000021</p>
+                          <p><strong>Bank:</strong> First Bank Nigeria</p>
+                          <p><strong>Account Name:</strong> LexConnect Nigeria Ltd</p>
+                          <p><strong>Account Number:</strong> 3085623147</p>
+                          <p><strong>Sort Code:</strong> 011151003</p>
                           <p><strong>Reference:</strong> {invoice.number}</p>
                         </div>
                       </div>
                     )}
 
-                    {/* Check Payment */}
-                    {paymentMethod === "check" && (
+                    {/* Mobile Money Payment */}
+                    {paymentMethod === "mobile" && (
                       <div className="p-4 bg-muted/50 rounded-lg">
-                        <h4 className="font-medium mb-2">Check Payment Instructions</h4>
+                        <h4 className="font-medium mb-2">Mobile Money Payment</h4>
                         <div className="space-y-1 text-sm">
-                          <p>Make check payable to: <strong>Johnson & Associates</strong></p>
-                          <p>Mail to:</p>
-                          <p className="ml-4">
-                            Johnson & Associates<br />
-                            123 Legal Plaza<br />
-                            New York, NY 10001
-                          </p>
-                          <p>Include invoice number: <strong>{invoice.number}</strong></p>
+                          <p><strong>MTN Mobile Money:</strong> *170*3*Amount*AccountNumber#</p>
+                          <p><strong>Airtel Money:</strong> *432*1*Amount*AccountNumber#</p>
+                          <p><strong>Glo Mobile Money:</strong> *777*Amount*AccountNumber#</p>
+                          <p><strong>Merchant Code:</strong> LEXCON001</p>
+                          <p>Use invoice number as reference: <strong>{invoice.number}</strong></p>
                         </div>
                       </div>
                     )}
@@ -278,12 +267,12 @@ const Payment = () => {
                       {paymentMethod === "card" ? (
                         <>
                           <CreditCard className="h-4 w-4 mr-2" />
-                          Pay ${invoice.total.toLocaleString()}
+                          Pay ₦{invoice.total.toLocaleString()}
                         </>
                       ) : paymentMethod === "bank" ? (
                         "Confirm Bank Transfer"
                       ) : (
-                        "Confirm Check Payment"
+                        "Confirm Mobile Money Payment"
                       )}
                     </Button>
                   </form>

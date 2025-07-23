@@ -59,8 +59,8 @@ const SubmitCase = () => {
         return (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold mb-2">Case Information</h2>
-              <p className="text-muted-foreground">Tell us about your legal matter</p>
+            <h2 className="text-2xl font-semibold mb-2">Case Information</h2>
+            <p className="text-muted-foreground">Tell us about your legal matter (₦15,000-₦20,000 upfront payment required)</p>
             </div>
             
             <div className="space-y-4">
@@ -154,12 +154,12 @@ const SubmitCase = () => {
                     <SelectValue placeholder="What's your budget for legal services?" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="under-1k">Under $1,000</SelectItem>
-                    <SelectItem value="1k-5k">$1,000 - $5,000</SelectItem>
-                    <SelectItem value="5k-10k">$5,000 - $10,000</SelectItem>
-                    <SelectItem value="10k-25k">$10,000 - $25,000</SelectItem>
-                    <SelectItem value="25k-50k">$25,000 - $50,000</SelectItem>
-                    <SelectItem value="over-50k">Over $50,000</SelectItem>
+                    <SelectItem value="under-500k">Under ₦500,000</SelectItem>
+                    <SelectItem value="500k-1m">₦500,000 - ₦1,000,000</SelectItem>
+                    <SelectItem value="1m-2m">₦1,000,000 - ₦2,000,000</SelectItem>
+                    <SelectItem value="2m-5m">₦2,000,000 - ₦5,000,000</SelectItem>
+                    <SelectItem value="5m-10m">₦5,000,000 - ₦10,000,000</SelectItem>
+                    <SelectItem value="over-10m">Over ₦10,000,000</SelectItem>
                     <SelectItem value="discuss">Prefer to discuss</SelectItem>
                   </SelectContent>
                 </Select>

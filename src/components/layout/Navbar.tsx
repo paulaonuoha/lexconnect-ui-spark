@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Scale, Menu, X } from "lucide-react";
 import { useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const Navbar = () => {
   const location = useLocation();
@@ -44,6 +45,10 @@ const Navbar = () => {
             >
               Sign In
             </Link>
+            <Link to="/admin">
+              <Button variant="outline" size="sm">Admin</Button>
+            </Link>
+            <ThemeToggle />
             <Button asChild>
               <Link to="/auth">Get Started</Link>
             </Button>
